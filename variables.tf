@@ -470,3 +470,24 @@ variable "tags" {
   type        = map(any)
   description = "List of custom tags to add to the install resources. Used for taxonomic purposes."
 }
+
+variable "additional_rbac_roles" {
+  type = map(object({
+    users  = optional(list(string), [])
+    groups = optional(list(string), [])
+    namespaced_rules = optional(map(list(object({
+      apiGroups     = list(string)
+      resources     = list(string)
+      verbs         = list(string)
+      resourceNames = optional(list(string))
+    }))), {})
+    cluster_rules = optional(list(object({
+      apiGroups     = list(string)
+      resources     = list(string)
+      verbs         = list(string)
+      resourceNames = optional(list(string))
+    })), [])
+  }))
+  default     = {}
+  description = "Extra RBAC roles keyed by name. Each gets a Role per namespace in namespaced_rules and a ClusterRole if cluster_rules is set, all bound to users and groups. Empty users or groups are skipped."
+}
