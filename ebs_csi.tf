@@ -9,9 +9,10 @@ module "ebs_csi_irsa" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts-eks"
   version = "5.0"
 
-  role_name             = "ebs-csi-${var.nuon_id}"
-  attach_ebs_csi_policy = true
-  ebs_csi_kms_cmk_ids   = local.ebs_kms_key_arn == null ? [] : [local.ebs_kms_key_arn]
+  role_name                     = "ebs-csi-${var.nuon_id}"
+  role_permissions_boundary_arn = local.workload_boundary_arn
+  attach_ebs_csi_policy         = true
+  ebs_csi_kms_cmk_ids           = local.ebs_kms_key_arn == null ? [] : [local.ebs_kms_key_arn]
 
   oidc_providers = {
     k8s = {
