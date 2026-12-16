@@ -40,9 +40,10 @@ module "nuon-aws-eks-sandbox" {
   enable_ingress_nginx = var.enable_ingress_nginx
 
   # provided by nuon
-  nuon_id              = var.nuon_id
-  internal_root_domain = var.internal_root_domain
-  public_root_domain   = var.public_root_domain
-  region               = var.region
-  tags                 = var.tags
+  nuon_id               = var.nuon_id
+  internal_root_domain  = var.internal_root_domain
+  public_root_domain    = var.public_root_domain
+  region                = var.region
+  tags                  = var.tags
+  workload_boundary_arn = var.workload_boundary_arn
 }

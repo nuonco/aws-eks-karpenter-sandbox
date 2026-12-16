@@ -120,6 +120,9 @@ module "eks" {
   vpc_id     = data.aws_vpc.vpc.id
   subnet_ids = local.subnets.private.ids
 
+  iam_role_permissions_boundary      = local.workload_boundary_arn
+  node_iam_role_permissions_boundary = local.workload_boundary_arn
+
   create_kms_key = false
   cluster_encryption_config = {
     provider_key_arn = local.cluster_kms_key_arn
@@ -133,6 +136,14 @@ module "eks" {
   authentication_mode                      = "API_AND_CONFIG_MAP"
   access_entries                           = local.access_entries
   enable_cluster_creator_admin_permissions = false
+
+  eks_managed_node_group_defaults = {
+    iam_role_permissions_boundary = local.workload_boundary_arn
+  }
+  fargate_profile_defaults = {
+    iam_role_permissions_boundary = local.workload_boundary_arn
+  }
+
   eks_managed_node_groups = var.karpenter_on_fargate && var.karpenter_remove_node_group ? {} : {
     karpenter = {
       instance_types = local.instance_types

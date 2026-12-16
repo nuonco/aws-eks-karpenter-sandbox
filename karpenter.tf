@@ -31,6 +31,7 @@ resource "aws_iam_role" "karpenter_node" {
   name_prefix           = "karpenter-node-"
   assume_role_policy    = data.aws_iam_policy_document.karpenter_node_assume_role.json
   force_detach_policies = true
+  permissions_boundary  = local.workload_boundary_arn
 
   tags = local.tags
 
@@ -111,8 +112,11 @@ module "karpenter" {
   namespace           = local.karpenter.namespace
   create_access_entry = false
 
-  create_node_iam_role = false
-  node_iam_role_arn    = aws_iam_role.karpenter_node[0].arn
+  create_node_iam_role               = false
+  node_iam_role_arn                  = aws_iam_role.karpenter_node[0].arn
+  node_iam_role_permissions_boundary = local.workload_boundary_arn
+
+  iam_role_permissions_boundary_arn = local.workload_boundary_arn
 
   create_instance_profile = false
 
